@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<div class="max-w-5xl mx-auto">
+    <h2 class="text-4xl font-bold mb-6 text-gray-800">
+        {{ main_location.name }}
+    </h2>
+
+    <p class="text-gray-600 mb-6">Address: {{ main_location.address }}</p>
+
+    <h3 class="text-2xl font-semibold mb-4 text-gray-700">Sub Locations</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {% for sub in sub_locations %}
+        <div class="bg-white shadow rounded-xl overflow-hidden border border-gray-200">
+
+            <img src="{{ url_for('static', filename=sub.image.replace('\\','/')) }}" class="w-full h-48 object-cover"
+                onerror="this.src='{{ url_for('static', filename='uploads/images/default.jpg') }}'" />
+
+            <div class="p-5">
+                <h4 class="text-xl font-semibold text-gray-900">{{ sub.name }}</h4>
+
+                <p class="text-gray-600 mt-2">
+                    Capacity: {{ sub.capacity }}<br>
+                    Average people: {{ sub.average_people }}<br>
+                    Congestion Level: <strong>{{ sub.level }}</strong>
+                </p>
+
+                {% if sub.video %}
+                <!-- <video class="mt-4 w-full rounded-lg" controls>
+                    <source src="{{ url_for('static', filename=sub.video.replace('\\','/')) }}" type="video/mp4">
+                </video> -->
+                <input type="hidden" id="video-path-{{ sub.sub_location_id }}" value="{{ sub.video }}">
+
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-8">
+        <a href="{{ url_for('spaces') }}" class="text-blue-600 underline">← Back to Main Locations</a>
+    </div>
+</div>
+
+{% endblock %}

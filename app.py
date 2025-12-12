@@ -139,16 +139,51 @@ def home():
     return render_template("home.html")
 
 
+# @app.route("/spaces")
+# def spaces():
+#     db = get_db()
+#     locs = db.execute("SELECT * FROM main_locations ORDER BY name").fetchall()
+#     statuses = {
+#         r["id"]: dict(r)
+#         for r in db.execute("SELECT * FROM status").fetchall()
+#     }
+#     locations = [dict(r) for r in locs]
+#     return render_template("spaces.html", locations=locations, statuses=statuses)
+
 @app.route("/spaces")
 def spaces():
     db = get_db()
-    locs = db.execute("SELECT * FROM locations ORDER BY name").fetchall()
-    statuses = {
-        r["id"]: dict(r)
-        for r in db.execute("SELECT * FROM status").fetchall()
-    }
+    locs = db.execute("SELECT * FROM main_locations ORDER BY name").fetchall()
     locations = [dict(r) for r in locs]
-    return render_template("spaces.html", locations=locations, statuses=statuses)
+    return render_template("spaces.html", main_locations=locations)
+
+
+@app.route("/spaces/<int:location_id>")
+def view_sub_locations(location_id):
+    db = get_db()
+
+    # Get the main location
+    main_loc = db.execute(
+        "SELECT * FROM main_locations WHERE location_id = ?",
+        (location_id,)
+    ).fetchone()
+
+    if not main_loc:
+        return "Main location not found", 404
+
+    # Get sub-locations
+    subs = db.execute(
+        "SELECT * FROM sub_locations WHERE location_id = ?",
+        (location_id,)
+    ).fetchall()
+
+    return render_template(
+        "sub_locations.html",
+        main_location=dict(main_loc),
+        sub_locations=[dict(s) for s in subs]
+    )
+
+
 
 
 @app.route("/help")
