@@ -1,0 +1,8 @@
+flask
+flask-login
+werkzeug
+ultralytics
+opencv-python
+numpy
+pillow
+moviepy

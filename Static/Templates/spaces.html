@@ -1,0 +1,100 @@
+{% extends 'layout.html' %} {% block content %}
+
+<div class="max-w-7xl mx-auto">
+  <h2 class="text-4xl font-bold mb-8 text-gray-800">Spaces</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {% for loc in main_locations %}
+
+    <div
+      class="space-card flex bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden transition"
+    >
+      <!-- Image -->
+      <div class="shrink-0">
+        <img
+          src="{{ url_for('static', filename=loc.image.replace('\\','/')) }}"
+          class="w-56 h-full object-cover"
+          onerror="this.src='{{ url_for('static', filename='uploads/images/default.jpg') }}'"
+          alt="{{ loc.name }}"
+        />
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 flex flex-col justify-between flex-1">
+        <!-- Header -->
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="text-2xl font-semibold text-blue-600 hover:underline">
+              <a href="{{ url_for('view_sub_locations', location_id=loc.id) }}">
+                {{ loc.name }}
+              </a>
+            </h3>
+
+            <p class="text-gray-500 text-sm">
+              Total Capacity: {{ loc.total_capacity or 0 }}
+            </p>
+          </div>
+
+          <!-- Congestion Badge -->
+          <span
+            class="px-3 py-1 rounded-full text-sm font-semibold {% if loc.level == 'High' %} bg-red-100 text-red-700 {% elif loc.level == 'Medium' %} bg-yellow-100 text-yellow-700 {% else %} bg-green-100 text-green-700 {% endif %}"
+          >
+            {{ loc.level }}
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-6">
+          <div class="h-3 bg-gray-200 rounded overflow-hidden">
+            <div
+              class="h-3 rounded bg-teal-500 transition-all duration-500 ease-out"
+              style="width: {{ loc.percent }}%"
+            ></div>
+          </div>
+
+          <div class="flex justify-between text-xs text-gray-500 mt-1">
+            <span>{{ loc.percent }}% full</span>
+
+            {% if loc.updated_at %}
+            <span>Updated {{ loc.updated_at }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Map Button -->
+        {% if loc.address %}
+        <div class="mt-5">
+          <button
+            aria-label="Get directions to {{ loc.name }}"
+            class="bg-blue-500 hover:bg-blue-600 transition text-white px-4 py-2 rounded text-sm"
+            onclick="window.open(
+              'https://www.google.com/maps/search/?api=1&query={{ loc.address|urlencode }}',
+              '_blank'
+            )"
+          >
+            Get Directions
+          </button>
+        </div>
+        {% endif %}
+
+        <!-- Footer -->
+        <div class="mt-6 flex justify-between items-center">
+          <span class="text-sm text-gray-500">
+            {{ loc.total_people or 0 }} people detected
+          </span>
+
+          <a
+            href="{{ url_for('view_sub_locations', location_id=loc.id) }}"
+            class="text-blue-600 text-sm font-medium hover:underline"
+          >
+            View sections →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

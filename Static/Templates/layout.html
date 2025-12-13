@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RushCheck</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Modern UI CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/custom.css') }}"
+    />
+  </head>
+
+  <!-- ADMIN SIDE TAB -->
+  <a
+    href="/admin"
+    class="fixed right-0 top-1/2 -translate-y-1/2 bg-teal-600 text-white px-4 py-2 rounded-l-lg shadow-lg hover:bg-teal-700 transition z-50"
+  >
+    Admin
+  </a>
+
+  <!-- REMOVE bg-gray-100 so your gradient applies -->
+  <body>
+    <div class="flex min-h-screen">
+      <!-- Sidebar -->
+      <aside class="w-64 bg-white border-r relative z-20">
+        <div class="p-4 border-b">
+          <div class="flex items-center gap-2">
+            <a href="/" class="flex items-center gap-2">
+              <img
+                src="{{ url_for('static', filename='uploads/images/RushCheckLogo.png') }}"
+                alt="RushCheck Logo"
+                class="h-10 w-10 rounded-full object-cover border border-gray-300 dark:border-gray-600"
+              />
+            </a>
+
+            <div>
+              <div class="font-bold">RushCheck</div>
+              <div class="text-xs text-gray-500">Monitoring Spaces</div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="p-4">
+          <ul class="space-y-2 text-gray-700">
+            <li>
+              <a
+                href="/"
+                class="flex items-center gap-3 p-2 rounded hover:bg-gray-50"
+                ><span>🏠</span><span>Home</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="/spaces"
+                class="flex items-center gap-3 p-2 rounded hover:bg-gray-50"
+                ><span>📍</span><span>Spaces</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="/help"
+                class="flex items-center gap-3 p-2 rounded hover:bg-gray-50"
+                ><span>❓</span><span>Get Help</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center gap-3 p-2 rounded hover:bg-gray-50"
+                ><span>⚙️</span><span>Settings</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT with .page wrapper so your modern CSS activates -->
+      <div class="flex-1">
+        <div class="page">{% block content %}{% endblock %}</div>
+      </div>
+    </div>
+  </body>
+</html>
